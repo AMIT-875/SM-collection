@@ -1,0 +1,15 @@
+{
+  "name": "smcollection",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"$ports=@(5000,5173); foreach($p in $ports){ $ids=(Get-NetTCPConnection -LocalPort $p -ErrorAction SilentlyContinue).OwningProcess | Sort-Object -Unique; foreach($id in $ids){ if($id -and $id -ne $PID){ Stop-Process -Id $id -Force -ErrorAction SilentlyContinue } } }; npx concurrently \\\"npm run server\\\" \\\"npm run client\\\"\"",
+    "server": "cd server && npm run dev",
+    "client": "cd client && npm run dev",
+    "seed": "cd server && node seed.js",
+    "install-all": "npm install && cd client && npm install && cd ../server && npm install"
+  },
+  "devDependencies": {
+    "concurrently": "^8.0.0"
+  }
+}
